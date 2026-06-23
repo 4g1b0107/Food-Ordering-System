@@ -24,6 +24,10 @@ int readInt(const std::string& prompt, int minVal = std::numeric_limits<int>::mi
                 std::cout << "輸入數值超出範圍 (" << minVal << " ~ " << maxVal << ")，請重新輸入。\n";
             }
         } else {
+            if (std::cin.eof()) {
+                std::cout << "\n偵測到輸入結束 (EOF)，程式即將終止。\n";
+                std::exit(0);
+            }
             std::cin.clear();
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             std::cout << "輸入無效，請輸入數字！\n";
